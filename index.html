@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CherishClick | Photo Booth Rental</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">CherishClick<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#packages">Packages</a>
+                <a href="#booking">Booking</a>
+                <a href="#mybookings">My Bookings</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <p class="small-title">YOUR MOMENTS, OUR CAMERA</p>
+
+            <h1>Capture Memories, <span>One Click at a Time.</span></h1>
+
+            <p>
+                Make your celebrations more memorable with CherishClick!
+                Enjoy fun photo booth experiences, creative poses,
+                and pictures worth keeping.
+            </p>
+
+            <a href="#packages" class="btn">Explore Packages</a>
+        </div>
+
+        <div class="hero-photo">
+            <img
+                src="https://www.theawesomephotobooth.com/wp-content/themes/the-awesome-photobooth/assets/images/booth/open-air-booth-in-action.jpg"
+                alt="Guests enjoying an open-air photo booth"
+            >
+        </div>
+    </section>
+
+    <section class="about section" id="about">
+        <p class="small-title">GET TO KNOW US</p>
+        <h2>About <span>CherishClick</span></h2>
+
+        <p>
+            CherishClick is a photo booth rental service that helps make
+            special occasions more fun and memorable. We provide a
+            photo booth setup where guests can take pictures, enjoy
+            different poses, and keep memories from their celebrations.
+        </p>
+
+        <p>
+            Whether it's a birthday, wedding, graduation, or any special
+            gathering, we're here to make every snap worth remembering!
+        </p>
+    </section>
+
+    <section class="packages section" id="packages">
+        <div class="section-title">
+            <p class="small-title">OUR PHOTO BOOTH SERVICES</p>
+            <h2>Choose Your Package</h2>
+            <p>Find the perfect package for your special occasion.</p>
+        </div>
+
+        <div class="package-container">
+
+            <div class="package-card">
+                <div class="package-image">
+                    <img
+                        src="https://images.squarespace-cdn.com/content/v1/5ee7cb7d4a47ab421eed611c/1624595622291-6R5GL2IW8I06V072EHRI/20210619_184310%2B%28Medium%29.jpg"
+                        alt="Guests posing together at a photo booth"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="package-info">
+                    <h3>Mini Click</h3>
+                    <h2>₱2,500</h2>
+                    <p>Perfect for small celebrations and gatherings.</p>
+
+                    <ul>
+                        <li>2 hours of booth time</li>
+                        <li>Digital photos</li>
+                        <li>Basic photo layout</li>
+                    </ul>
+
+                    <button type="button" onclick="selectPackage('Mini Click')">
+                        Book This Package
+                    </button>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-image">
+                    <img
+                        src="https://images.squarespace-cdn.com/content/v1/6392940ac36c273b1e218482/12bd9dfb-9f48-45c9-88e2-f99197b8800e/SalsaPromoWebRes187.jfif"
+                        alt="Guests having fun at a photo booth event"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="package-info">
+                    <h3>Party Click</h3>
+                    <h2>₱4,000</h2>
+                    <p>Great for parties and special celebrations.</p>
+
+                    <ul>
+                        <li>3 hours of booth time</li>
+                        <li>Digital photos</li>
+                        <li>Custom photo layout</li>
+                    </ul>
+
+                    <button type="button" onclick="selectPackage('Party Click')">
+                        Book This Package
+                    </button>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-image">
+                    <img
+                        src="https://www.theawesomephotobooth.com/wp-content/themes/the-awesome-photobooth/assets/images/booth/open-air-booth-in-action.jpg"
+                        alt="Open-air photo booth setup at an event"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="package-info">
+                    <h3>The Full Frame</h3>
+                    <h2>₱6,000</h2>
+                    <p>For bigger events and longer celebrations.</p>
+
+                    <ul>
+                        <li>4 hours of booth time</li>
+                        <li>Digital photos</li>
+                        <li>Premium photo layout</li>
+                    </ul>
+
+                    <button type="button" onclick="selectPackage('The Full Frame')">
+                        Book This Package
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="how section">
+        <div class="section-title">
+            <p class="small-title">SIMPLE AND EASY</p>
+            <h2>How to Book</h2>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <h3>01</h3>
+                <h4>Choose a Package</h4>
+                <p>Select the photo booth package you want.</p>
+            </div>
+
+            <div class="step">
+                <h3>02</h3>
+                <h4>Fill Out the Form</h4>
+                <p>Enter your event and contact information.</p>
+            </div>
+
+            <div class="step">
+                <h3>03</h3>
+                <h4>Submit Your Booking</h4>
+                <p>Save your reservation and receive a reference number.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking section" id="booking">
+        <div class="section-title">
+            <p class="small-title">LET'S MAKE MEMORIES</p>
+            <h2>Book Your Photo Booth</h2>
+            <p>Fill out the form to submit your reservation.</p>
+        </div>
+
+        <form id="bookingForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your full name" required>
+
+            <label for="contact">Contact Number</label>
+            <input type="text" pattern="\d{11}" maxlength="11" oninput="this.value =
+             this.value.replace(/[^0-9]/g, '');" placeholder="+69">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Your email address" required>
+
+            <label for="event">Event Type</label>
+            <select id="event" required>
+                <option value="">Choose your event</option>
+                <option>Birthday</option>
+                <option>Wedding</option>
+                <option>Graduation</option>
+                <option>Corporate Event</option>
+                <option>Other Celebration</option>
+            </select>
+
+            <label for="package">Choose a Package</label>
+            <select id="package" required>
+                <option value="">Select a package</option>
+                <option value="Mini Click">Mini Click - ₱2,500</option>
+                <option value="Party Click">Party Click - ₱4,000</option>
+                <option value="The Full Frame">The Full Frame - ₱6,000</option>
+            </select>
+
+            <label for="date">Event Date</label>
+            <input type="date" id="date" required>
+
+            <label for="time">Event Time</label>
+            <input type="time" id="time" required>
+
+            <label for="location">Event Location</label>
+            <input
+                type="text"
+                id="location"
+                placeholder="Where will your event be held?"
+                required
+            >
+
+            <label for="requests">Additional Requests</label>
+            <textarea
+                id="requests"
+                placeholder="Any special requests?"
+            ></textarea>
+
+            <div class="price-box">
+                <p>Estimated Package Price</p>
+                <h2 id="price">₱0</h2>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Booking
+            </button>
+
+        </form>
+    </section>
+
+    <section class="mybookings section" id="mybookings">
+        <div class="section-title">
+            <p class="small-title">YOUR RESERVATIONS</p>
+            <h2>My Bookings</h2>
+            <p>View your submitted reservations here.</p>
+        </div>
+
+        <div id="bookingList">
+            <p class="empty-message">No bookings yet.</p>
+        </div>
+    </section>
+
+    <section class="contact section" id="contact">
+        <p class="small-title">WE'D LOVE TO HEAR FROM YOU</p>
+        <h2>Contact <span>CherishClick</span></h2>
+
+        <p>Have questions or want to know more about our services?</p>
+        <p>Send us a message and let's make your event memorable!</p>
+
+        <div class="contact-details">
+            <p><strong>Email:</strong> cherishclick@gmail.com</p>
+            <p><strong>Contact:</strong> 09677882000</p>
+        </div>
+
+        <a href="#booking" class="btn">Book With Us</a>
+    </section>
+
+    <footer>
+        <h2>CherishClick<span>.</span></h2>
+        <p>Capture memories, one click at a time.</p>
+        <p>© 2026 CherishClick. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
