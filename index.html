@@ -8,9 +8,10 @@
 </head>
 <body>
 
+<div id="customerSite">
+
 <header class="site-header">
     <a class="site-brand" href="#home">✦ CherishClick</a>
-
     <nav class="site-nav">
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -22,426 +23,347 @@
 </header>
 
 <main>
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <p class="eyebrow">CHERISH EVERY LITTLE MOMENT</p>
 
-            <h1>Make Every Moment <span>Memorable.</span></h1>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow">CHERISH EVERY LITTLE MOMENT</p>
+        <h1>Make Every Moment <span>Memorable.</span></h1>
+        <p>Bring fun, laughter, and unforgettable snapshots to your special celebrations with CherishClick Photo Booth Rental.</p>
+        <a href="#booking" class="btn primary-btn">Book Your Event →</a>
+    </div>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDqsA7FTD5Q1xkyYHHxFzLsYUIBYKLGg4tr5Wzbkx-cQ&s=10" alt="Photo booth">
+</section>
 
-            <p>
-                Bring fun, laughter, and unforgettable snapshots to your
-                special celebrations with CherishClick Photo Booth Rental.
-            </p>
+<section class="section about-section" id="about">
+    <img src="https://i.pinimg.com/736x/2c/65/8b/2c658bbe33f0cbd261f831832ccd02a6.jpg" alt="Photo booth event">
+    <div class="section-copy">
+        <p class="eyebrow">ABOUT CHERISHCLICK</p>
+        <h2>Small moments become <span>lasting memories.</span></h2>
+        <p>CherishClick offers photo booth rental services for birthdays, weddings, parties, graduations, and other special occasions. We help make every event more enjoyable through fun photo moments that you can keep and share.</p>
+    </div>
+</section>
 
-            <a href="#booking" class="btn primary-btn">
-                Book Your Event →
-            </a>
+<section class="section packages-section" id="packages">
+    <div class="section-heading">
+        <p class="eyebrow">CHOOSE YOUR EXPERIENCE</p>
+        <h2>Our Photo Booth Packages</h2>
+    </div>
+
+    <div class="package-grid">
+
+        <article class="package-card">
+            <img src="https://www.theawesomephotobooth.com/wp-content/themes/the-awesome-photobooth/assets/images/booth/open-air-booth-in-action.jpg" alt="Mini Click">
+            <div class="package-body">
+                <h3>Mini Click</h3>
+                <h2>₱2,500</h2>
+                <p>2 hours of service</p>
+                <ul><li>Digital Photos</li><li>Basic Photo Layout</li></ul>
+                <button class="btn outline-btn choose-package" data-package="Mini Click">Choose Package</button>
+            </div>
+        </article>
+
+        <article class="package-card">
+            <img src="https://images.squarespace-cdn.com/content/v1/6392940ac36c273b1e218482/12bd9dfb-9f48-45c9-88e2-f99197b8800e/SalsaPromoWebRes187.jfif" alt="Party Click">
+            <div class="package-body">
+                <h3>Party Click</h3>
+                <h2>₱4,000</h2>
+                <p>3 hours of service</p>
+                <ul><li>Digital Photos</li><li>Custom Photo Layout</li></ul>
+                <button class="btn primary-btn choose-package" data-package="Party Click">Choose Package</button>
+            </div>
+        </article>
+
+        <article class="package-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQnfimcPfv7sf0sVI0kdcSEoJxgYv0Oxw8IvnTgKeS7w&s" alt="The Full Frame">
+            <div class="package-body">
+                <h3>The Full Frame</h3>
+                <h2>₱6,000</h2>
+                <p>4 hours of service</p>
+                <ul><li>Digital Photos</li><li>Premium Photo Layout</li></ul>
+                <button class="btn outline-btn choose-package" data-package="The Full Frame">Choose Package</button>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="section booking-section" id="booking">
+    <div class="section-heading">
+        <p class="eyebrow">LET'S CELEBRATE</p>
+        <h2>Book Your Photo Booth</h2>
+        <p>Complete the form below to send your reservation request.</p>
+    </div>
+
+    <form id="bookingForm" class="booking-form">
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input id="name" type="text" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number *</label>
+                <input id="contact" type="tel" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" placeholder="09123456789" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input id="email" type="email" placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="event">Type of Event *</label>
+                <select id="event" required>
+                    <option value="">Select event type</option>
+                    <option>Birthday</option>
+                    <option>Wedding</option>
+                    <option>Graduation</option>
+                    <option>Debut</option>
+                    <option>Corporate Event</option>
+                    <option>Other Celebration</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="package">Select Package *</label>
+                <select id="package" required>
+                    <option value="">Choose a package</option>
+                    <option value="Mini Click">Mini Click</option>
+                    <option value="Party Click">Party Click</option>
+                    <option value="The Full Frame">The Full Frame</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Package Price</label>
+                <input id="price" type="text" readonly placeholder="Automatically calculated">
+            </div>
+
+            <div class="form-group">
+                <label for="date">Event Date *</label>
+                <input id="date" type="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Start Time *</label>
+                <input id="time" type="time" required>
+            </div>
+
+            <div class="form-group">
+                <label for="guests">Number of Guests *</label>
+                <input id="guests" type="number" min="1" placeholder="Enter number of guests" required>
+            </div>
+
+            <div class="form-group">
+                <label for="eventLocation">Event Location *</label>
+                <select id="eventLocation" required>
+                    <option value="">Choose location</option>
+                    <option value="Studio Location">Studio Location</option>
+                    <option value="Home Service">Home Service</option>
+                </select>
+            </div>
         </div>
 
-        <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDqsA7FTD5Q1xkyYHHxFzLsYUIBYKLGg4tr5Wzbkx-cQ&s=10"
-            alt="Photo booth">
-    </section>
-    
-    <section class="section about-section" id="about">
-
-        <img
-            src="https://i.pinimg.com/736x/2c/65/8b/2c658bbe33f0cbd261f831832ccd02a6.jpg"
-            alt="Photo booth event">
-
-        <div class="section-copy">
-            <p class="eyebrow">ABOUT CHERISHCLICK</p>
-
-            <h2>
-                Small moments become <span>lasting memories.</span>
-            </h2>
-
-            <p>
-                CherishClick offers photo booth rental services for
-                birthdays, weddings, parties, graduations, and other
-                special occasions. We help make every event more
-                enjoyable through fun photo moments that you can
-                keep and share.
-            </p>
+        <div id="studioSection" class="location-panel hidden">
+            <h3>Studio Location</h3>
+            <p>San Jose, Plaridel, Bulacan, Philippines</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=San+Jose+Plaridel+Bulacan+Philippines" target="_blank" rel="noopener">View on Google Maps ↗</a>
         </div>
 
-    </section>
-    
-    <section class="section packages-section" id="packages">
+        <div id="homeSection" class="location-panel hidden">
+            <h3>Home Service Address</h3>
+            <div class="form-group">
+                <label for="eventAddress">Complete Event Address *</label>
+                <input id="eventAddress" type="text" placeholder="Enter your complete event address">
+            </div>
 
+            <button type="button" class="btn outline-btn" id="findLocationButton">Find Address on Map</button>
+
+            <div id="mapSection" class="map-section hidden">
+                <iframe id="mapFrame" title="Event location map"></iframe>
+                <a id="openMaps" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="requests">Additional Requests</label>
+            <textarea id="requests" rows="4" placeholder="Write your special requests here..."></textarea>
+        </div>
+
+        <p id="formMessage" class="form-message full-width"></p>
+
+        <button type="submit" class="btn primary-btn submit-btn">Submit Booking Request →</button>
+    </form>
+</section>
+
+<section class="section lookup-section" id="check-booking">
+    <div class="lookup-card">
         <div class="section-heading">
-            <p class="eyebrow">CHOOSE YOUR EXPERIENCE</p>
-            <h2>Our Photo Booth Packages</h2>
+            <p class="eyebrow">YOUR RESERVATION</p>
+            <h2>Check Your Booking</h2>
+            <p>Enter your booking reference number and email address to view your reservation.</p>
         </div>
 
-        <div class="package-grid">
-
-            <article class="package-card">
-                <img
-                    src="https://www.theawesomephotobooth.com/wp-content/themes/the-awesome-photobooth/assets/images/booth/open-air-booth-in-action.jpg"
-                    alt="Mini Click">
-
-                <div class="package-body">
-                    <h3>Mini Click</h3>
-                    <h2>₱2,500</h2>
-                    <p>2 hours of service</p>
-
-                    <ul>
-                        <li>Digital Photos</li>
-                        <li>Basic Photo Layout</li>
-                    </ul>
-
-                    <button
-                        type="button"
-                        class="btn outline-btn choose-package"
-                        data-package="Mini Click">
-                        Choose Package
-                    </button>
-                </div>
-            </article>
-
-
-            <article class="package-card">
-                <img
-                    src="https://images.squarespace-cdn.com/content/v1/6392940ac36c273b1e218482/12bd9dfb-9f48-45c9-88e2-f99197b8800e/SalsaPromoWebRes187.jfif"
-                    alt="Party Click">
-
-                <div class="package-body">
-                    <h3>Party Click</h3>
-                    <h2>₱4,000</h2>
-                    <p>3 hours of service</p>
-
-                    <ul>
-                        <li>Digital Photos</li>
-                        <li>Custom Photo Layout</li>
-                    </ul>
-
-                    <button
-                        type="button"
-                        class="btn primary-btn choose-package"
-                        data-package="Party Click">
-                        Choose Package
-                    </button>
-                </div>
-            </article>
-
-
-            <article class="package-card">
-                <img
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQnfimcPfv7sf0sVI0kdcSEoJxgYv0Oxw8IvnTgKeS7w&s"
-                    alt="The Full Frame">
-
-                <div class="package-body">
-                    <h3>The Full Frame</h3>
-                    <h2>₱6,000</h2>
-                    <p>4 hours of service</p>
-
-                    <ul>
-                        <li>Digital Photos</li>
-                        <li>Premium Photo Layout</li>
-                    </ul>
-
-                    <button
-                        type="button"
-                        class="btn outline-btn choose-package"
-                        data-package="The Full Frame">
-                        Choose Package
-                    </button>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <section class="section booking-section" id="booking">
-
-        <div class="section-heading">
-            <p class="eyebrow">LET'S CELEBRATE</p>
-            <h2>Book Your Photo Booth</h2>
-            <p>
-                Complete the form below to send your reservation request.
-            </p>
-        </div>
-<form id="bookingForm" class="booking-form">
-            
-            <div class="form-grid">
-
-                <div class="form-group">
-                    <label for="name">Full Name *</label>
-                    <input
-                        id="name"
-                        type="text"
-                        placeholder="Enter your full name"
-                        required>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="contact">Contact Number *</label>
-                    <input
-                        id="contact"
-                        type="text"
-                        pattern="\d{11}"
-                        maxlength="11"
-                        inputmode="numeric"
-                        oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                        placeholder="09123456789"
-                        required>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input
-                        id="email"
-                        type="email"
-                        placeholder="Enter your email address"
-                        required>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="event">Type of Event *</label>
-                    <select id="event" required>
-                        <option value="">Select event type</option>
-                        <option>Birthday</option>
-                        <option>Wedding</option>
-                        <option>Graduation</option>
-                        <option>Debut</option>
-                        <option>Corporate Event</option>
-                        <option>Other Celebration</option>
-                    </select>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="package">Select Package *</label>
-                    <select id="package" required>
-                        <option value="">Choose a package</option>
-                        <option value="Mini Click">Mini Click</option>
-                        <option value="Party Click">Party Click</option>
-                        <option value="The Full Frame">The Full Frame</option>
-                    </select>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="price">Package Price</label>
-                    <input id="price" type="text" readonly>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="date">Event Date *</label>
-                    <input id="date" type="date" required>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="time">Start Time *</label>
-                    <input id="time" type="time" required>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="guests">Number of Guests *</label>
-                    <input
-                        id="guests"
-                        type="number"
-                        min="1"
-                        placeholder="Enter number of guests"
-                        required>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="eventLocation">Event Location *</label>
-                    <select id="eventLocation" required>
-                        <option value="">Choose location</option>
-                        <option value="Studio Location">Studio Location</option>
-                        <option value="Home Service">Home Service</option>
-                    </select>
-                </div>
-
-            </div>
-            
-            <div id="studioSection" class="location-panel hidden">
-
-                <h3>Studio Location</h3>
-
-                <p>
-                    San Jose, Plaridel, Bulacan, Philippines
-                </p>
-
-                <a
-                    href="https://www.google.com/maps/search/?api=1&query=San+Jose+Plaridel+Bulacan+Philippines"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    View on Google Maps ↗
-                </a>
-
-            </div>
-            
-            <div id="homeSection" class="location-panel hidden">
-
-                <h3>Home Service Address</h3>
-
-                <div class="form-group">
-                    <label for="eventAddress">
-                        Complete Event Address *
-                    </label>
-
-                    <input
-                        id="eventAddress"
-                        type="text"
-                        placeholder="Enter your complete event address">
-                </div>
-
-                <button
-                    type="button"
-                    class="btn outline-btn"
-                    id="findLocationButton">
-                    Find Address on Map
-                </button>
-
-                <div id="mapSection" class="map-section hidden">
-
-                    <iframe
-                        id="mapFrame"
-                        title="Event location map">
-                    </iframe>
-
-                    <a
-                        id="openMaps"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Open in Google Maps ↗
-                    </a>
-
-                </div>
-
+        <form id="lookupForm" class="lookup-form">
+            <div class="form-group">
+                <label for="lookupReference">Booking Reference Number</label>
+                <input id="lookupReference" type="text" placeholder="Example: CC-12345678" required>
             </div>
 
-            <div class="form-group full-width">
-                <label for="requests">Additional Requests</label>
-
-                <textarea
-                    id="requests"
-                    rows="4"
-                    placeholder="Write your special requests here..."></textarea>
+            <div class="form-group">
+                <label for="lookupEmail">Email Address</label>
+                <input id="lookupEmail" type="email" placeholder="Enter your email address" required>
             </div>
-            <p
-                id="formMessage"
-                class="form-message full-width">
-            </p>
 
-        <button
-                type="submit"
-                class="btn primary-btn submit-btn">
-                Submit Booking Request →
-            </button>
-
+            <button class="btn primary-btn" type="submit">Check Reservation</button>
+            <p id="lookupMessage" class="form-message"></p>
         </form>
 
-    </section>
-    
-    <section class="section lookup-section" id="check-booking">
+        <div id="customerBookingResult"></div>
+    </div>
+</section>
 
-        <div class="lookup-card">
+<section class="section contact-section" id="contact">
+    <div>
+        <p class="eyebrow">LET'S MAKE MEMORIES</p>
+        <h2>Have questions about your event?</h2>
+        <p>Contact CherishClick for more information about our photo booth rental service.</p>
+    </div>
 
-            <div class="section-heading">
-                <p class="eyebrow">YOUR RESERVATION</p>
-                <h2>Check Your Booking</h2>
-
-                <p>
-                    Enter your booking reference number and email
-                    address to view your reservation.
-                </p>
-            </div>
-
-            <form id="lookupForm" class="lookup-form">
-
-                <div class="form-group">
-                    <label for="lookupReference">
-                        Booking Reference Number
-                    </label>
-
-                    <input
-                        id="lookupReference"
-                        type="text"
-                        placeholder="Example: CC-123456789"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="lookupEmail">Email Address</label>
-
-                    <input
-                        id="lookupEmail"
-                        type="email"
-                        placeholder="Enter your email address"
-                        required>
-                </div>
-
-                <button class="btn primary-btn" type="submit">
-                    Check Reservation
-                </button>
-
-                <p
-                    id="lookupMessage"
-                    class="form-message">
-                </p>
-
-            </form>
-
-            <div id="customerBookingResult"></div>
-        </div>
-    </section>
-    
-    <section class="section contact-section" id="contact">
-
-        <div>
-            <p class="eyebrow">LET'S MAKE MEMORIES</p>
-
-            <h2>Have questions about your event?</h2>
-
-            <p>
-                Contact CherishClick for more information about
-                our photo booth rental service.
-            </p>
-        </div>
-
-        <div class="contact-details">
-            <p>
-                <strong>Email</strong><br>
-                cherishclick@email.com
-            </p>
-
-            <p>
-                <strong>Contact Number</strong><br>
-                09296413512
-            </p>
- <p>
-                <strong>Location</strong><br>
-                San Jose, Plaridel, Bulacan, Philippines
-            </p>
-
-        </div>
-
-    </section>
+    <div class="contact-details">
+        <p><strong>Email</strong><br>cherishclick@email.com</p>
+        <p><strong>Contact Number</strong><br>09296413512</p>
+        <p><strong>Location</strong><br>San Jose, Plaridel, Bulacan, Philippines</p>
+    </div>
+</section>
 
 </main>
 
 <footer class="site-footer">
-
     <span>✦ CherishClick</span>
-
-    <span>
-        Photo Booth Rental | Student Project Prototype © 2026
-    </span>
-    <a href="index.html">Admin Dashboard</a>
-
+    <span>Photo Booth Rental | Student Project Prototype © 2026</span>
+    <a href="#admin" id="adminLink">Admin Dashboard →</a>
 </footer>
+
+</div>
+
+<div id="adminArea" class="admin-area hidden">
+
+    <header class="topbar">
+        <a href="#home" class="brand">✦ CherishClick</a>
+        <span class="admin-label">ADMIN PANEL</span>
+        <button id="logoutButton" class="btn outline-btn hidden" type="button">Logout</button>
+    </header>
+
+    <div class="admin-main">
+        
+        <section id="admin-login" class="page active">
+            <div class="login-wrapper">
+
+                <div class="login-decoration">
+                    <div class="decoration-circle">✦</div>
+                    <p class="eyebrow">CHERISHCLICK MANAGEMENT</p>
+                    <h1>Welcome to your Admin Dashboard.</h1>
+                    <p>Manage reservations and keep every celebration organized.</p>
+                </div>
+
+                <div class="login-panel">
+                    <div class="aside-icon">♙</div>
+                    <p class="eyebrow">ADMIN ACCESS</p>
+                    <h2>Sign In</h2>
+                    <p class="login-description">Enter your administrator credentials.</p>
+
+                    <form id="loginForm">
+                        <label for="adminUsername">Username</label>
+                        <input id="adminUsername" type="text" placeholder="Enter username" required>
+
+                        <label for="adminPassword">Password</label>
+                        <input id="adminPassword" type="password" placeholder="Enter password" required>
+
+                        <p id="loginError" class="error-text"></p>
+                        <button class="btn primary-btn" type="submit">Login to Dashboard →</button>
+                        <a href="#home" class="back-link">← Back to Website</a>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="admin-dashboard" class="page">
+
+            <div class="dashboard-heading">
+                <div>
+                    <p class="eyebrow">CHERISHCLICK MANAGEMENT</p>
+                    <h1>Booking Dashboard</h1>
+                    <p class="muted">Welcome, Administrator!</p>
+                </div>
+                <div class="dashboard-date" id="dashboardDate"></div>
+            </div>
+
+            <div class="stats">
+                <div class="stat stat-purple">
+                    <div class="stat-top"><span>Total Bookings</span><span>✦</span></div>
+                    <strong id="totalBookings">0</strong>
+                    <small>All reservations</small>
+                </div>
+
+                <div class="stat stat-yellow">
+                    <div class="stat-top"><span>Pending</span><span>◷</span></div>
+                    <strong id="pendingBookings">0</strong>
+                    <small>Awaiting approval</small>
+                </div>
+
+                <div class="stat stat-green">
+                    <div class="stat-top"><span>Approved</span><span>✓</span></div>
+                    <strong id="approvedBookings">0</strong>
+                    <small>Confirmed bookings</small>
+                </div>
+
+                <div class="stat stat-blue">
+                    <div class="stat-top"><span>Completed</span><span>★</span></div>
+                    <strong id="completedBookings">0</strong>
+                    <small>Finished events</small>
+                </div>
+            </div>
+
+            <div class="panel records-panel">
+                <div class="records-heading">
+                    <div>
+                        <h2>Customer Reservations</h2>
+                        <p class="muted">View and manage all submitted bookings.</p>
+                    </div>
+
+                    <input type="search" id="adminSearch" class="search-input" placeholder="Search name, email or reference...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>REFERENCE</th>
+                                <th>CUSTOMER</th>
+                                <th>EVENT</th>
+                                <th>PACKAGE</th>
+                                <th>DATE</th>
+                                <th>PRICE</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="bookingDetails" class="booking-details hidden"></div>
+                <p class="admin-storage-note">✦ CherishClick Reservation Management</p>
+            </div>
+
+        </section>
+
+    </div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>
