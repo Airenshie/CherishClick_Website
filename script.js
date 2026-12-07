@@ -1,259 +1,277 @@
-const prices = {
+const STORAGE_KEY = "cherishclickBookings";
+
+const PACKAGE_PRICES = {
     "Mini Click": 2500,
     "Party Click": 4000,
     "The Full Frame": 6000
 };
 
-const KEY = "cherishclickBookings";
-
-const form = document.getElementById("bookingForm");
-const packageInput = document.getElementById("package");
-const priceDisplay = document.getElementById("price");
-const bookingList = document.getElementById("bookingList");
-const dateInput = document.getElementById("date");
-
-const eventLocation = document.getElementById("eventLocation");
-const studioSection = document.getElementById("studioSection");
-const homeSection = document.getElementById("homeSection");
+const STUDIO_ADDRESS = "San Jose, Plaridel, Bulacan, Philippines";
 
 function getBookings() {
-    try {
-        const data = JSON.parse(localStorage.getItem(KEY) || "[]");
-        return Array.isArray(data) ? data : [];
-    } catch {
-        return [];
-    }
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 }
 
 function saveBookings(bookings) {
-    localStorage.setItem(KEY, JSON.stringify(bookings));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
 }
 
-const today = new Date();
-dateInput.min = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
-
-function updatePrice() {
-    const price = prices[packageInput.value] || 0;
-    priceDisplay.textContent = "₱" + price.toLocaleString("en-PH");
+function money(value) {
+    return "₱" + Number(value).toLocaleString("en-PH");
 }
 
-packageInput.addEventListener("change", updatePrice);
-
-function selectPackage(name) {
-    if (!prices[name]) return;
-
-    packageInput.value = name;
-    updatePrice();
-
-    document.getElementById("booking").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
     });
 }
 
-document.querySelectorAll(".package-card button").forEach(button => {
-    button.addEventListener("click", function() {
-        const card = this.closest(".package-card");
-        const name = card.querySelector("h3").textContent.trim();
+function createReference() {
+    return "CC-" + Date.now().toString().slice(-8);
+}
 
-        selectPackage(name);
+function setMessage(element, message, type) {
+    element.textContent = message;
+    element.className = "form-message " + type;
+}
+
+function initializeCustomerPage() {
+    const bookingForm = document.getElementById("bookingForm");
+
+    if (!bookingForm) return;
+
+    const packageSelect = document.getElementById("package");
+    const priceInput = document.getElementById("price");
+    const locationSelect = document.getElementById("eventLocation");
+    const studioSection = document.getElementById("studioSection");
+    const homeSection = document.getElementById("homeSection");
+    const eventAddress = document.getElementById("eventAddress");
+    const findLocationButton = document.getElementById("findLocationButton");
+    const mapSection = document.getElementById("mapSection");
+    const mapFrame = document.getElementById("mapFrame");
+    const openMaps = document.getElementById("openMaps");
+    const formMessage = document.getElementById("formMessage");
+    const lookupForm = document.getElementById("lookupForm");
+    const lookupMessage = document.getElementById("lookupMessage");
+    const customerBookingResult = document.getElementById("customerBookingResult");
+
+    const dateInput = document.getElementById("date");
+    dateInput.min = new Date().toISOString().split("T")[0];
+
+    packageSelect.addEventListener("change", function () {
+        const price = PACKAGE_PRICES[this.value];
+        priceInput.value = price ? money(price) : "";
     });
-});
 
-if (eventLocation && studioSection && homeSection) {
+    document.querySelectorAll(".choose-package").forEach(function (button) {
+        button.addEventListener("click", function () {
+            packageSelect.value = this.dataset.package;
+            packageSelect.dispatchEvent(new Event("change"));
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        });
+    });
 
-    eventLocation.addEventListener("change", function() {
-
+    locationSelect.addEventListener("change", function () {
         studioSection.classList.add("hidden");
         homeSection.classList.add("hidden");
 
+        eventAddress.required = false;
+
         if (this.value === "Studio Location") {
             studioSection.classList.remove("hidden");
-        }
-
-        else if (this.value === "Home Service") {
+        } else if (this.value === "Home Service") {
             homeSection.classList.remove("hidden");
+            eventAddress.required = true;
         }
 
+        mapSection.classList.add("hidden");
     });
 
-}
+    findLocationButton.addEventListener("click", function () {
+        const address = eventAddress.value.trim();
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const selectedPackage = packageInput.value;
-
-    if (!prices[selectedPackage]) {
-        alert("Please select a valid package.");
-        return;
-    }
-
-    const selectedLocation = eventLocation.value;
-
-    if (!selectedLocation) {
-        alert("Please select an event location.");
-        eventLocation.focus();
-        return;
-    }
-
-    let finalLocation = selectedLocation;
-    let finalAddress = "";
-
-    if (selectedLocation === "Studio Location") {
-        finalAddress = "San Jose, Plaridel, Bulacan, Philippines";
-    }
-
-    else if (selectedLocation === "Home Service") {
-        const addressInput = document.getElementById("eventAddress");
-
-        if (!addressInput || !addressInput.value.trim()) {
-            alert("Please enter your home service address.");
-            addressInput?.focus();
+        if (!address) {
+            alert("Please enter your complete event address.");
             return;
         }
 
-        finalAddress = addressInput.value.trim();
+        const mapQuery = encodeURIComponent(address);
+        mapFrame.src = "https://www.google.com/maps?q=" + mapQuery + "&output=embed";
+        openMaps.href = "https://www.google.com/maps/search/?api=1&query=" + mapQuery;
+        mapSection.classList.remove("hidden");
+    });
+
+    function showCustomerBooking(booking) {
+        customerBookingResult.innerHTML = `
+            <div class="customer-result-card">
+                <h3>Your Reservation Details</h3>
+                <p>Your booking information is shown below.</p>
+
+                <div class="customer-details-grid">
+                    <div class="customer-detail">
+                        <small>Reference Number</small>
+                        <strong>${escapeHTML(booking.reference)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Customer Name</small>
+                        <strong>${escapeHTML(booking.name)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Event Type</small>
+                        <strong>${escapeHTML(booking.eventType)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Event Date</small>
+                        <strong>${escapeHTML(booking.date)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Event Time</small>
+                        <strong>${escapeHTML(booking.time)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Package</small>
+                        <strong>${escapeHTML(booking.package)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Package Price</small>
+                        <strong>${money(booking.price)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Number of Guests</small>
+                        <strong>${escapeHTML(booking.guests)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Event Location</small>
+                        <strong>${escapeHTML(booking.location)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Event Address</small>
+                        <strong>${escapeHTML(booking.eventAddress || STUDIO_ADDRESS)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Booking Status</small>
+                        <strong class="status-text">${escapeHTML(booking.status)}</strong>
+                    </div>
+
+                    <div class="customer-detail">
+                        <small>Additional Requests</small>
+                        <strong>${escapeHTML(booking.requests || "None")}</strong>
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
-    const contactNumber = document.getElementById("contact").value.trim();
+    bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-    if (!/^[0-9]{11}$/.test(contactNumber)) {
-        alert("Contact number must contain exactly 11 digits.");
-        document.getElementById("contact").focus();
-        return;
-    }
+        const selectedPackage = packageSelect.value;
+        const selectedLocation = locationSelect.value;
+        const address = selectedLocation === "Studio Location"
+            ? STUDIO_ADDRESS
+            : eventAddress.value.trim();
 
-    const bookings = getBookings();
-    const date = dateInput.value;
-    const time = document.getElementById("time").value;
+        if (!PACKAGE_PRICES[selectedPackage]) {
+            setMessage(formMessage, "Please select a package.", "error");
+            return;
+        }
 
-    const alreadyBooked = bookings.some(booking =>
-        booking.date === date &&
-        booking.time === time &&
-        booking.status !== "Cancelled"
-    );
+        if (selectedLocation === "Home Service" && !address) {
+            setMessage(formMessage, "Please enter your event address.", "error");
+            return;
+        }
 
-    if (alreadyBooked) {
-        alert("This schedule is already booked. Please select another time.");
-        return;
-    }
+        if (!selectedLocation) {
+            setMessage(formMessage, "Please select your event location.", "error");
+            return;
+        }
 
-    const booking = {
-        reference: "CC" + Date.now().toString().slice(-7),
-        name: document.getElementById("name").value,
-        phone: contactNumber,
-        email: document.getElementById("email").value,
-        eventType: document.getElementById("event").value,
-        package: selectedPackage,
-        date: date,
-        time: time,
-        location: finalLocation,
-        eventAddress: finalAddress,
-        requests: document.getElementById("requests").value,
-        price: prices[selectedPackage],
-        status: "Pending"
-    };
+        const newBooking = {
+            reference: createReference(),
+            name: document.getElementById("name").value.trim(),
+            phone: document.getElementById("contact").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            eventType: document.getElementById("event").value,
+            package: selectedPackage,
+            date: document.getElementById("date").value,
+            time: document.getElementById("time").value,
+            guests: document.getElementById("guests").value,
+            price: PACKAGE_PRICES[selectedPackage],
+            location: selectedLocation,
+            eventAddress: address,
+            requests: document.getElementById("requests").value.trim(),
+            status: "Pending",
+            createdAt: new Date().toISOString()
+        };
 
-    bookings.push(booking);
-    saveBookings(bookings);
+        const bookings = getBookings();
 
-    alert(
-        "Booking submitted successfully!\nReference Number: " +
-        booking.reference
-    );
-
-    form.reset();
-
-    studioSection.classList.add("hidden");
-    homeSection.classList.add("hidden");
-
-    updatePrice();
-    showBookings();
-});
-
-function showBookings() {
-    const bookings = getBookings();
-
-    bookingList.innerHTML = "";
-
-    if (bookings.length === 0) {
-        bookingList.innerHTML =
-            '<p class="empty-message">No bookings yet.</p>';
-        return;
-    }
-
-    bookings.forEach((booking, index) => {
-        const card = document.createElement("div");
-        card.className = "booking-card";
-
-        const title = document.createElement("h3");
-        title.textContent = booking.package;
-        card.appendChild(title);
-
-        const details = [
-            "Reference: " + booking.reference,
-            "Name: " + booking.name,
-            "Contact: " + booking.phone,
-            "Email: " + booking.email,
-            "Event: " + booking.eventType,
-            "Date: " + booking.date,
-            "Time: " + booking.time,
-            "Location: " + booking.location,
-            "Address: " + (booking.eventAddress || "Not provided"),
-            "Price: ₱" + Number(booking.price).toLocaleString("en-PH"),
-            "Status: " + booking.status
-        ];
-
-        details.forEach(detail => {
-            const p = document.createElement("p");
-            p.textContent = detail;
-            card.appendChild(p);
+        const conflict = bookings.some(function (booking) {
+            return booking.date === newBooking.date &&
+                booking.time === newBooking.time &&
+                booking.status !== "Cancelled";
         });
 
-        const cancelButton = document.createElement("button");
-        cancelButton.type = "button";
-        cancelButton.textContent = "Cancel Booking";
+        if (conflict) {
+            setMessage(formMessage, "This date and time already have a reservation. Please choose another schedule.", "error");
+            return;
+        }
 
-        cancelButton.addEventListener("click", function() {
-            if (confirm("Are you sure you want to cancel this booking?")) {
-                const updated = getBookings();
+        bookings.push(newBooking);
+        saveBookings(bookings);
 
-                const bookingToCancel = updated.findIndex(item =>
-                    item.reference === booking.reference
-                );
+        document.getElementById("lookupReference").value = newBooking.reference;
+        document.getElementById("lookupEmail").value = newBooking.email;
 
-                if (bookingToCancel !== -1) {
-                    updated[bookingToCancel].status = "Cancelled";
-                    saveBookings(updated);
-                    showBookings();
-                }
-            }
+        setMessage(formMessage, "Booking submitted successfully! Your reference number is " + newBooking.reference, "success");
+
+        showCustomerBooking(newBooking);
+        bookingForm.reset();
+        priceInput.value = "";
+        studioSection.classList.add("hidden");
+        homeSection.classList.add("hidden");
+        mapSection.classList.add("hidden");
+
+        document.getElementById("check-booking").scrollIntoView({ behavior: "smooth" });
+    });
+
+    lookupForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const reference = document.getElementById("lookupReference").value.trim().toLowerCase();
+        const email = document.getElementById("lookupEmail").value.trim().toLowerCase();
+
+        const booking = getBookings().find(function (item) {
+            return String(item.reference).toLowerCase() === reference &&
+                String(item.email).toLowerCase() === email;
         });
 
-        card.appendChild(cancelButton);
-        bookingList.appendChild(card);
+        if (!booking) {
+            customerBookingResult.innerHTML = "";
+            setMessage(lookupMessage, "No reservation found. Please check your reference number and email address.", "error");
+            return;
+        }
+
+        setMessage(lookupMessage, "Reservation found!", "success");
+        showCustomerBooking(booking);
     });
 }
 
-window.addEventListener("storage", function(event) {
-    if (event.key === KEY) {
-        showBookings();
-    }
-});
-
-updatePrice();
-showBookings();
-cutie purple lexshie🪻☪️
-<div id="homeSection" class="location-panel hidden">
-    <h3>Home Service</h3>
-    <p>Enter the exact address where your event will be held.</p>
-
-    <label for="eventAddress">Event Address</label>
-    <input
-        type="text"
-        id="eventAddress"
-        placeholder="House number, street, barangay, city"
-    >
+document.addEventListener("DOMContentLoaded", initializeCustomerPage);
+ 
