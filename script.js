@@ -12,6 +12,10 @@ const priceDisplay = document.getElementById("price");
 const bookingList = document.getElementById("bookingList");
 const dateInput = document.getElementById("date");
 
+const eventLocation = document.getElementById("eventLocation");
+const studioSection = document.getElementById("studioSection");
+const homeSection = document.getElementById("homeSection");
+
 function getBookings() {
     try {
         const data = JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -58,6 +62,25 @@ document.querySelectorAll(".package-card button").forEach(button => {
     });
 });
 
+if (eventLocation && studioSection && homeSection) {
+
+    eventLocation.addEventListener("change", function() {
+
+        studioSection.classList.add("hidden");
+        homeSection.classList.add("hidden");
+
+        if (this.value === "Studio Location") {
+            studioSection.classList.remove("hidden");
+        }
+
+        else if (this.value === "Home Service") {
+            homeSection.classList.remove("hidden");
+        }
+
+    });
+
+}
+
 form.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -65,6 +88,41 @@ form.addEventListener("submit", function(event) {
 
     if (!prices[selectedPackage]) {
         alert("Please select a valid package.");
+        return;
+    }
+
+    const selectedLocation = eventLocation.value;
+
+    if (!selectedLocation) {
+        alert("Please select an event location.");
+        eventLocation.focus();
+        return;
+    }
+
+    let finalLocation = selectedLocation;
+    let finalAddress = "";
+
+    if (selectedLocation === "Studio Location") {
+        finalAddress = "San Jose, Plaridel, Bulacan, Philippines";
+    }
+
+    else if (selectedLocation === "Home Service") {
+        const addressInput = document.getElementById("eventAddress");
+
+        if (!addressInput || !addressInput.value.trim()) {
+            alert("Please enter your home service address.");
+            addressInput?.focus();
+            return;
+        }
+
+        finalAddress = addressInput.value.trim();
+    }
+
+    const contactNumber = document.getElementById("contact").value.trim();
+
+    if (!/^[0-9]{11}$/.test(contactNumber)) {
+        alert("Contact number must contain exactly 11 digits.");
+        document.getElementById("contact").focus();
         return;
     }
 
@@ -86,13 +144,14 @@ form.addEventListener("submit", function(event) {
     const booking = {
         reference: "CC" + Date.now().toString().slice(-7),
         name: document.getElementById("name").value,
-        phone: document.getElementById("contact").value,
+        phone: contactNumber,
         email: document.getElementById("email").value,
         eventType: document.getElementById("event").value,
         package: selectedPackage,
         date: date,
         time: time,
-        location: document.getElementById("location").value,
+        location: finalLocation,
+        eventAddress: finalAddress,
         requests: document.getElementById("requests").value,
         price: prices[selectedPackage],
         status: "Pending"
@@ -107,6 +166,10 @@ form.addEventListener("submit", function(event) {
     );
 
     form.reset();
+
+    studioSection.classList.add("hidden");
+    homeSection.classList.add("hidden");
+
     updatePrice();
     showBookings();
 });
@@ -139,6 +202,7 @@ function showBookings() {
             "Date: " + booking.date,
             "Time: " + booking.time,
             "Location: " + booking.location,
+            "Address: " + (booking.eventAddress || "Not provided"),
             "Price: ₱" + Number(booking.price).toLocaleString("en-PH"),
             "Status: " + booking.status
         ];
@@ -182,3 +246,14 @@ window.addEventListener("storage", function(event) {
 
 updatePrice();
 showBookings();
+cutie purple lexshie🪻☪️
+<div id="homeSection" class="location-panel hidden">
+    <h3>Home Service</h3>
+    <p>Enter the exact address where your event will be held.</p>
+
+    <label for="eventAddress">Event Address</label>
+    <input
+        type="text"
+        id="eventAddress"
+        placeholder="House number, street, barangay, city"
+    >
