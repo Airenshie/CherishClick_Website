@@ -223,14 +223,22 @@
             <label for="time">Event Time</label>
             <input type="time" id="time" required>
 
-            <label for="location">Event Location</label>
-            <input
-                type="text"
-                id="location"
-                placeholder="Where will your event be held?"
-                required
-            >
+        <div class="form-group">
+                    <label for="eventLocation">Event Location *</label>
+                    <select id="eventLocation" required>
+                        <option value="">Choose location</option>
+                        <option value="Studio Location">Studio Location</option>
+                        <option value="Home Service">Home Service</option>
+                    </select>
+                </div>
+            </div>
 
+            <div id="studioSection" class="location-panel hidden">
+                <h3>Studio Location</h3>
+                <p>San Jose, Plaridel, Bulacan, Philippines</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=San+Jose+Plaridel+Bulacan+Philippines" target="_blank">View on Google Maps ↗</a>
+            </div> 
+            
             <label for="requests">Additional Requests</label>
             <textarea
                 id="requests"
